@@ -1,0 +1,3 @@
+A inputs 32768 row terms [8, 8, 8, 14] ignored [[1, 4, 5], [1, 8, 9], [2, 3], []] D_size, D1 (5, 7) cost 52
+B inputs 32768 row terms [8, 8, 8, 14] ignored [[1, 4, 5], [1, 8, 9], [1, 2], []] D_size, D1 (5, 5) cost 52
+PASS

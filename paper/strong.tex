@@ -1,0 +1,565 @@
+\section{The total edit bound and the factor-three question}\label{app:strong}
+\begin{theorem}\label{th:strong}
+At full capacity in one batch, $D_1\le(43/13)\Delta$.
+The factor three holds if $\Delta\le23r+2$, if $m\le6$, or if
+the residual graph has no leading triangle. Here $m$ counts vertices
+remaining after successive removal of vertices pointing to all others,
+and a leading triangle consists of three vertices of degree $m-2$
+(out-degrees throughout). For $m\le7$,
+\[
+ D_1\le3\Delta+2\min\{\lfloor r/2\rfloor,
+             \lfloor(\Delta-23r)_+/3\rfloor\}.
+\]
+Thus for $r=1$ the factor three holds if $m\le7$ or $\Delta<32$.
+\end{theorem}
+We prove this by constructing nested sets. By \eqref{eq:edit},
+$\Gamma=\lambda-\Delta$ satisfies $D_1=3\Delta+2\Gamma$.
+Our losses count old ignored entries omitted. We check feasibility
+by bounding each retained suffix union by its target size, as in
+Section~\ref{sec:total}. Rows after the last retained row are discarded.
+
+\subsection{Projection estimates and large prefix deficits}
+Use the notation of Theorem~\ref{th:sharp}. Write
+$\delta_h=a_h-s_h$ for the deficits in the removed prefix of length
+$p$, $H_h=\sum_{i\le h}\delta_i$, $H=H_p$, $H_0=\delta_0=0$.
+Write $[R]$ for the span of transformed source basis vectors indexed
+by a source set $R$. Thus $U_i=[S_i]$, with sums and intersections
+corresponding to set unions and intersections. An answer lying in a
+block space means selection of a block there for nonzero arguments.
+If all answers on a subspace lie there, projection to those blocks
+is injective on that subspace.
+
+Lemma~\ref{lem:prefix} works for any shorter prefix $h$ with $H_h$
+in place of $H$, since its proof uses only $e_i\le H_i$ for $i\le h$.
+If $H_h<r2^{q-h-b}$, that prefix can be retained intact and accommodate
+any $b$ later rows at all prefix levels, by putting them immediately
+after it. Their sum space has all prefix answer bits zero. Requirements
+contained in the specified union cost no additional row. The empty
+prefix imposes no conditions.
+
+\begin{lemma}\label{lem:two-directions}
+Let $0\le h\le p$, with two different later indices $i,j$.
+Put $B=r2^{q-h-2}$ and assume $H_{h-1}<2B$ if $h>0$.
+For $M_i\le U_i,M_j\le U_j$ with $G_j(M_i)=G_i(M_j)=\{0\}$,
+\[
+ \dim(M_i+M_j)\le B-r+(\delta_h-B)_+.
+\]
+Also, if $i=h+1\le p$ and $j>i$,
+$|S_i\cup S_j|\le a_i+(\delta_h-B)_+$.
+\end{lemma}
+\begin{proof}
+In the first assertion let $\rho$ keep blocks of $Z_h$ with bits
+$i,j$ zero. In the second keep all $Z_i$ and use the full spaces.
+For pairs $v\in M_i,u\in M_j$ with $\rho v=\rho u=t$ the answer
+at $v+u$ has bits $i,j$ zero by invariance in the first case.
+In the second, $G_i(u)=0$ by absence of a back edge. The entire
+$Z_h$ component of $v$ is $t$ since $v$ forbids bit $i$, and $t$
+forbids $j$ since $u$ does. Thus $G_j(v)=0$ because $G(v)$ lies
+in $Z_h$. This proves the assertions directly for $h=0$.
+
+Otherwise project $U_h+U_i+U_j$ injectively to $Z_{h-1}$ by the
+shorter prefix estimate with three rows. Work in this projection.
+The image $N$ of $U_h$ has codimension $\delta_h$ in $Z_h$. Let
+$J$ consist of blocks in $Z_h$ with $i,j$ both one, of dimension
+$B$. If $0\ne y\in N\cap J$, the simultaneous selection argument of
+Lemma~\ref{lem:prefix} forces both bits at $y+v+u$. Only $y$ can
+supply such a block. Thus $G_h(v+u)=0$, forcing $v=u$.
+
+If $N\cap J=0$, impose $t\in N+J$, at most $\delta_h-B$ linear
+constraints, and take $y=t+z\in N$, $z\in J$. If $y=v$ or $y=u$,
+$h$-invariance again gives $G_h(v+u)=0$. Otherwise $G(y+v)$ and
+$G(y+u)$ lie in $Z_h$ by that invariance. Cancellation of $t$
+forces $j$ in the former and $i$ in the latter. Hence $G(y+v+u)$
+has both bits one, giving $v=u$ as above. Pairs of equal projection
+map onto the kernel on the sum via $(v,u)\mapsto v+u$. The extra
+constraints kill this image, bounding its dimension by their number.
+Adding the target dimension gives both claims.
+\end{proof}
+
+If $m=0$ or $H\ge r2^{m-1}$, take the least $t\ge0$ with $H<r2^t$.
+Then $m\le t\le q$. If $t=0$ the prefix estimate keeps everything.
+Otherwise put $i=q-t$, $B=r2^{t-1}\le H<2B$. Keep the first $i$ rows.
+For $i=0$ keep row one. For $i>0$ and $H_{i-1}<B$, the prefix
+through $i-1$ accommodates rows $i,i+1$, and the second assertion
+of Lemma~\ref{lem:two-directions} with $h=i-1$ accommodates both at
+level $i$. If $H_{i-1}\ge B$, keep only $S_{i+1}\cap S_i$ in the
+next row. The same lemma bounds its loss by
+$\delta_i+H_{i-1}-B=H-B$. Row $i+1$ fits its own level as it is a
+prefix row or the first residual row. The last $t-1$ rows total at
+most $B+\Delta-H$ by \eqref{eq:loss} on the residual graph, since
+prefix deficits are nonnegative. Thus $\Gamma\le0$.
+
+For $m=2$ both residual rows are empty. Hence take $m\ge3$,
+$A=r2^{m-3}$ and $H<4A$. Number residual rows locally, initially by
+decreasing degree $d_v$, and set
+\[
+ B_v=S_{p+v},\quad F_v=[B_v],\quad u_v=|B_v|,\quad
+ \beta_v=r(2^{d_v}-1),\quad \ell_v=\beta_v-u_v .
+\]
+The targets are $\alpha_j=2^{3-j}A-r$. Put
+\[
+ E_d=8A-(m+1)r-\sum_v\beta_v,\quad
+ L_j=\sum_{v>j}\beta_v,\quad \Delta=H+E_d+\sum_v\ell_v .
+\]
+The prefix accommodates $b$ residual rows for $H<8A/2^b$.
+Two rows fit the first two levels since $u_v\le2A-r$.
+For $v\to z$, restrict $F_v$ to the kernel of its allowed projection
+coordinates containing bit $z$. This costs at most $r2^{d_v-1}$
+dimensions and forces answer bit $z$ to zero. Apply
+Lemma~\ref{lem:two-directions} with $h=p$ to obtain
+\begin{equation}\label{eq:strong-pair}
+ |B_v\cap B_z|\ge u_v+u_z-r2^{d_v-1}-(2A-r)-(\delta_p-2A)_+ .
+\end{equation}
+When neither edge occurs omit $r2^{d_v-1}$.
+
+\subsection{Graphs without a leading triangle}
+For $m=3$ without a leading triangle the entire residual length
+is at most $2r\le E_d$. For $m\ge4$ and $d_3\le m-3$ use this table.
+\begin{center}
+\begin{tabular}{@{}ccc@{}}
+\toprule
+$m-d_1$ & $m-d_2$ & lower bound on $E_d/A$\\
+\midrule
+2 & 2 & $3/2$\\
+2 & 3 & $9/4$\\
+3 & 3 & $11/4$\\
+2 & $\ge4$ & $3$\\
+3 & $\ge4$ & $15/4$\\
+$\ge4$ & $\ge4$ & $4$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For the first three lines replace the start of the ideal offsets
+$1,2,\ldots,m$ by $(2,2,3,3)$, $(2,3,3,3,4)$ or $(3,3,3,3,3)$,
+respectively, truncating at $m$. The resulting degree prefix sums
+dominate the actual ones by monotonicity and the ideal prefix bounds.
+This implies domination of exponential sums, since
+$\sum_j(d_j-b)_+$ is the maximum of the prefix sums minus their
+length times $b$, and $2^d$ on nonnegative integers is a nonnegative
+linear combination of a constant, $d$ and such functions.
+For the last three lines losses include degree units worth
+$2A,A,A/2,A/2$ in the first three rows. Additional losses are
+$A$ in line five and $A,A/2$ in line six. Each can recover at most
+$A/4$ through a matched gain as in \eqref{eq:loss}.
+
+For $2A\le H<4A$ keep row one. If $d_2\le m-3$, the table gives
+$L_1\le E_d+2A$. Otherwise also retain $B_2\cap B_1$ in row two.
+By \eqref{eq:strong-pair} the loss is at most
+$L_1-(A-r)+\ell_1+\ell_2+H-2A\le\Delta$ since $E_d\ge3A/2$.
+
+For $H<2A$ keep the first two rows. When $d_2\le m-4$ the table
+gives $L_2\le E_d$. For $d_2=m-3$ it gives $L_2\le E_d+A$,
+sufficient if $H\ge A$. If $H<A$, keep the third row too. Rows two
+and three have lengths at most $A-r$ and fit together. When
+$d_3\ge m-4$, subtracting $\beta_3\ge A/2-r$ gives $L_3\le E_d$
+by the same table. If $d_3\le m-5$, the first four rows lose units
+worth $2A,A,A/2,A/4,A/4$, each recovering at most $A/8$, so
+$E_d>3A$ and $L_2\le E_d$.
+
+\paragraph{Two vertices of degree $m-2$.}
+If neither sends an edge to the other, the remaining set $R$ cannot
+send any edge back. Then $L_2\le 2A-(m-1)r\le E_d$. Otherwise write
+$i\to j$. Vertex $j$ points to all of $R$, and $i$ misses one vertex
+$k$ there. The same estimate holds unless $k\to i$. In that case
+let $B=r2^{d_R(k)}\le A/2$ and let $\tau\ge0$ be the degree deficit
+computed on $R$ at its own scale. The extra edge increases only the
+cap of $k$, by $B$, so
+\[
+ L_2=2A-(m-1)r+B-\tau,\qquad E_d=2A-B+\tau .
+\]
+For $H\ge A$ this suffices. Otherwise use order $j,i,k$.
+The set $C_0=B_i\cap B_k$ satisfies
+$B-r-\ell_i-\ell_k\le |C_0|\le B-r$
+by \eqref{eq:strong-pair} and injection into blocks supported on
+common out-neighbors. If $\tau\ge B/2$, keep $C_0$ in row three,
+losing at most $L_2-B+r+\ell_i+\ell_k\le\Delta$.
+
+Otherwise $R$ has a vertex $l$ pointing to all of $R\setminus\{l\}$.
+Without one the first ideal degree loses at least $A/2$,
+so $\tau\ge A/4\ge B/2$ by unit matching. We have $l\ne k$. Put
+$C_1=C_0\cap B_j$ and $C_2=C_1\cap B_l$. Then
+\[
+ |C_1|\ge|C_0|-\ell_j,\qquad |C_2|\ge|C_1|-\ell_l .
+\]
+For the first inequality match $x\in[C_0]$ to $y\in F_j$ on the
+allowed projection of $F_j$, keeping precisely blocks with prefix
+and bits $i,j$ zero. Matching costs at most $\ell_j$ dimensions.
+The answer at $x+y$ has these bits zero by invariance, $i\to j$ and
+$j\to k$, and its prefix is zero. Thus $x=y$. For the second, match
+$x\in[C_1]$ to $y\in F_l$ on the blocks with prefix and bits $i,j,l$
+zero. Here $i,j$ point to $l$ and $l\to k$, so the same argument works.
+
+Keep $C_0$ in row $k$, adding up to $\ell_i$ further entries of $B_k$
+as available, hence keeping at least $B-r-\ell_k$. Keep $C_2$ in row
+$l$. This fits level four as $B\le A/2$. The added entries use only
+row two's slack, and the prefix accommodates $j,i,k$. The loss is at
+most
+\[
+ L_2-\ell_k-\ell_l-(B-r-\ell_k)
+ -(B-r-\ell_i-\ell_k-\ell_j-\ell_l)\le\Delta .
+\]
+This proves the factor three in the absence of a leading triangle.
+
+\subsection{The leading triangle}
+The top three vertices exhaust all available edges at their degree
+sum, so form a directed triangle pointing to every later vertex.
+Call the graph after it the tail, ordered by decreasing degree from
+row four. Put $w=A-r$, $W=Z_{p+3}$ of dimension $w$, and let $\pi$
+project to $W$. Write $L$ for the three triangle slacks summed and
+$F$ for the tail deficit relative to its own targets. Then
+\begin{equation}\label{eq:triangle-budget}
+ \Delta=H+A+L+F,\qquad \sum_{v\ge4}u_v=A-(m-2)r-F .
+\end{equation}
+For triangle vertices $i,j$,
+\[
+ w-\ell_i-\ell_j-(\delta_p-2A)_+\le |B_i\cap B_j|\le w
+\]
+by \eqref{eq:strong-pair} and common out-neighbors.
+
+\paragraph{When $H\ge A$.}
+For $A\le H<2A$ keep $i,j$ and retain $B_j\cap B_k$ in the third
+triangle row $k$. The latter loses at most $A+\ell_j$ and the tail
+costs at most $A$. For $2A\le H<4A$ put $x=H-2A$. If
+$H_{p-1}\ge2A$, keep $i$ and retain $B_j\cap S_p$ in row $j$.
+The latter loses at most $\delta_p\le x$ by the second assertion
+of Lemma~\ref{lem:two-directions} with $h=p-1$. Row $k$ and the
+tail cost at most $3A$.
+
+Otherwise the prefix through $p-1$ accommodates $S_p,B_i,B_j$.
+At level $p$ trim row $j$ by $z=(|S_p\cup B_i\cup B_j|-a_p)_+$
+entries outside $S_p\cup B_i$, which itself fits. If $\delta_p<2A$,
+then $z=0$. Indeed project $U_p+F_i+F_j$ to $Z_{p-1}$ injectively.
+The projected $U_p$ has codimension $\delta_p$ in $Z_p$, so meets
+the $2A$-dimensional space with both $i,j$ one nontrivially.
+Simultaneous selection as in Lemma~\ref{lem:two-directions} forces
+answer bit $p$ zero throughout the sum, proving the claim.
+If $\delta_p\ge2A$, the pair estimate gives
+$|B_i\cup B_j|\le3A-r+\delta_p-2A$, whence $z\le w$.
+Keep up to $z$ elements of $B_i\cap B_k$ in row $k$, using the
+vacancies just created at level two. Their number is at least
+$z-\ell_i-\ell_k-x$. Thus the loss is at most $3A+L+x\le\Delta$.
+
+\paragraph{A pair and a tail row.}
+Henceforth $H<A$. For a triangle vertex $v$, let $P_v$ be the
+intersection of the other two ignored sets and put $d_v^*=w-|P_v|$.
+Write $C$ for the triple intersection, $D=w-|C|$ and
+$\kappa_v=D-d_v^*$. Then
+\begin{equation}\label{eq:triangle-pair}
+ 0\le d_v^*\le L-\ell_v,\qquad 0\le\kappa_v\le\ell_v .
+\end{equation}
+For the latter bound, match $x\in[P_v]$ to $y\in F_v$ on the
+allowed projection of $F_v$, prescribing just $\pi x$ and zero
+elsewhere. This costs at most $\ell_v$ dimensions. All triangle
+answer bits at $x+y$ vanish by invariance since $G(x),G(y)$ lie in
+$W$. The prefix is protected and the $W$ components cancel, so $x=y$.
+
+For any tail vertex $l$,
+\begin{equation}\label{eq:triangle-tail}
+ |P_v\cup B_l|\le w+(\ell_v-A/2)_+ .
+\end{equation}
+If $\ell_v<A/2$, all answers on $[P_v]+F_l$ lie in $W$.
+To prove this, write $v\to i\to j\to v$ and take
+$x\in[P_v],u\in F_l,y\in F_v$. Every sum uses at most three rows,
+so its prefix answer bits vanish. At $x+u$ the bits $i,j$ are zero.
+The allowed projection image $N$ of $F_v$ has codimension $\ell_v$
+in the space of $W$ plus the blocks with just $i$ set on the triangle
+and zero prefix. Let $J$ consist of these latter blocks with $l$ set,
+of dimension $A/2$.
+
+If $N\cap J\ne0$, choose $y$ projecting to a nonzero member.
+Both $G(y)$ and $G(y+x)$ select there, since $i,j$ stay one and
+zero respectively and $x$ forbids $i$. Thus $G(y+x+u)$ and
+$G(y+u)$ both set $l$. If $G_v(x+u)=1$, then $G(y+x+u)$ sets
+$v,l$ and must select from $x$ since $y$ forbids $v$ and $u$ forbids
+$l$. Hence $i,j$ vanish there and at $y+u$. But $G_v(y+u)=0$,
+so $G(y+u)$ needs a block in $W$ with $l$ set, impossible. This
+proves the stronger assertion.
+
+If $N\cap J=0$, consider pairs with $\pi x=\pi u=t$. Impose
+$t\in N+J$, at most $\ell_v-A/2$ linear constraints. Choose $y$
+projecting to $t+z$, $z\in J$. If $x\ne u$, necessarily $G_v(x+u)=1$
+and $y\ne x$. Then $G(y+x)$ has $j,v$ zero and must select from
+$z$ since the $W$ components cancel and $x$ forbids $i$. Thus
+$z\ne0$ and $G(y+x+u)$ sets $v,l$. As above this gives zero
+triangle bits at $y+u$, whose $W$ component vanishes. Hence $y=u$,
+impossible since $z$ has bit $l$ set. The kernel argument of
+Lemma~\ref{lem:two-directions} proves \eqref{eq:triangle-tail}.
+
+\paragraph{Basic retention.}
+Relabel the triangle without regard to orientation, with rows $k,i,j$
+of slacks $c,s,t$, where $s\le t\le c$. Put $P=P_k$, $d=d_k^*$.
+Keep $k$ and retain $P$ in row $j$, losing $A-t+d$. For $m=3$
+this suffices. Otherwise retain row four, trimming at most
+$(c-A/2)_+$ entries to fit its union with $P$ into $w$ by
+\eqref{eq:triangle-tail}. Row $i$ must accommodate at most $d$
+extra elements and has slack $s$, hence loses at most
+$(d-s)_+\le t$. Such trimming can avoid the required union,
+which fits in $w$. Level one always fits row $k$ plus all of
+level two. The prefix needs only $k,i,4$. Rows from five onward
+total at most $A/2+F$ by \eqref{eq:loss} on the tail. Thus
+$\Gamma\le A/2+(c-A/2)_+-H-c$. We may assume
+\[
+ H+c<A/2 .
+\]
+For $m=4,5$ all rows after four are empty and the basic retention
+already suffices.
+
+\subsection{Sharing the projection estimates}
+Let $Q$ be the union of the $P_v$, and $Q_v=Q\cap B_v$ for each
+triangle vertex. For the other two vertices $a,b$ put
+$q_v=w-|Q_v|=d_a^*+d_b^*-D$. For each tail row $l$, all answers on
+$[Q]+F_l$ lie in $W$. Indeed two triangle rows and $l$ protect the
+prefix. To check bit $v$, write a vector of $[Q]$ as a sum from
+the three pair intersections. Drop the two terms in $F_v$ by
+invariance and apply \eqref{eq:triangle-tail} and its stronger
+assertion to the remaining sum. Hence $|Q\cup B_l|\le w$.
+
+When the retained tail union lies in $B_4$, row $i$ therefore
+needs at most $q_i=d-\kappa_j$ extra entries. Its loss is at
+most $t-\kappa_j$ by \eqref{eq:triangle-pair}. The total triangle
+loss is at most
+\begin{equation}\label{eq:strong-credit}
+ A+d-\kappa_j\le A+L-B,\qquad B=\max(c,D-s),
+\end{equation}
+since $d\le s+t$ and $D=d_j^*+\kappa_j\le s+c+\kappa_j$.
+
+Put $\theta=A/4$ and
+\[
+ E_*=\min\left((D-\theta)_+,\sum_{v=i,j,k}(q_v-\theta)_+\right).
+\]
+For two distinct tail rows $a,b$ take $V_a\le F_a,V_b\le F_b$
+with $G_a(V_b)=0$. Let $\rho$ keep the blocks in $W$ with $a$
+zero. If also $G_b(V_a)=0$, one may instead keep only those with
+$a,b$ both zero. Then
+\begin{equation}\label{eq:strong-rho}
+ \dim(V_a+V_b)\le\dim(\operatorname{im}\rho)+E_* .
+\end{equation}
+
+Indeed, let $J$ now denote blocks in $W$ with $a,b$ both one,
+of dimension $\theta$. To test all triangle bits take $Y=[C]$,
+or to test bit $v$ alone take $Y=[Q_v]$. Each $y\in Y$ forbids
+the tested bits and preserves their answers by translation. For
+$x\in V_a,u\in V_b$, answers at $y+x,y+u$ lie in $W$.
+
+If $\pi Y\cap J\ne0$, choose $\pi y$ nonzero in this intersection.
+At $y+x$, bit $a$ is one by invariance and hence the selected block
+comes from $\pi y$, with $b$ also one. Similarly $G_a(y+u)=1$.
+Thus $G(y+x+u)$ sets both bits, so must select from $y$. The
+tested bits vanish there and at $x+u$.
+If $\pi Y\cap J=0$, restrict to pairs with $\rho x=\rho u=t'$,
+imposing $t'\in\pi Y+J$ at a cost of
+$\operatorname{codim}_W(\pi Y)-\theta$ constraints. Choose
+$\pi y=t'+z$, $z\in J$. If $y=x$ or $y=u$, the claim follows
+from the single-tail assertion for $[Q]$. Otherwise the $W$ components
+remaining at $y+x$ have $b$ set, as $x$ forbids $a$ and $t'$ cancels.
+At $y+u$ they have $a$ set. The same invariance argument proves
+the test. Taking either the common test or three separate tests
+costs at most $E_*$ constraints. The prefix is protected and the
+cross conditions force the other required zero bits. Equal projections
+then imply $x=u$, proving \eqref{eq:strong-rho} by the kernel argument.
+
+When $c<A/8$, every $q_v\le2c<\theta$, so the nonzero-intersection
+argument works without matching for all $x\in F_a,u\in F_b$.
+Adding $[C]$ preserves the triangle answers and uses just three
+rows for the prefix. Consequently
+\begin{equation}\label{eq:strong-small}
+ |C\cup B_a\cup B_b|\le w,\qquad |P\cup B_a\cup B_b|\le w+c .
+\end{equation}
+If two tail rows both have cap $A/4-r$, then
+\begin{equation}\label{eq:strong-intersection}
+ |B_a\cap B_b|\ge A/8-r-\ell_a-\ell_b-E_* .
+\end{equation}
+For $a\to b$ suppress the allowed projection coordinates containing $b$
+as in \eqref{eq:strong-pair}, losing at most $A/8$ dimensions,
+then use the two-bit form of \eqref{eq:strong-rho}. Reverse the roles
+for $b\to a$, or suppress nothing if neither edge occurs.
+
+If $E_*>0$ let $h$ count the $q_v>\theta$. Since $D\ge\theta+E_*$
+and $q_v\le L+\ell_v-D$, summing the $h$ positive parts gives
+\begin{equation}\label{eq:strong-h}
+ E_*\le\begin{cases}
+ (L+c)/2-\theta & h=1,\\
+ L-s/3-4\theta/3 & h=2,\\
+ L-3\theta/2 & h=3.
+ \end{cases}
+\end{equation}
+
+\paragraph{A rule for repeated entries.}
+When $c<A/8$, suppose the retained tail fits its own levels, is
+covered by two tail rows, and all elements retained more than once
+there belong to one tail row. The triangle and any extra trimming
+together cost at most $A+L$. Indeed the tail union outside $P$
+has at most $d+c$ elements by \eqref{eq:strong-small}, of which at
+most $d$ occur repeatedly by \eqref{eq:triangle-tail}. Trim at most
+$c$ single occurrences to reduce this number of outside elements
+to at most $d$. The basic triangle repair now costs at most $A+d$.
+The prefix accommodates $k,i$ and the two covering rows.
+
+\subsection{Tail cases and the uniform constant}
+Call a vertex pointing to every other vertex of its current graph
+a leader. For $m=6$ we have $A=8r$. If the tail has a leader, rows
+five and six total at most $r$. Otherwise each tail row has length
+at most $r$ and $F\ge r$. Thus the basic retention suffices for
+$H+c\ge r$. If $H+c<r$, keep rows four and five and use the rule
+for repeated entries. They fit jointly if there is no leader, and
+row six costs at most $F$. With a leader in row four, the answer
+on $F_4+F_5$ lies in $W$ by the small-$c$ argument, with bit four
+zero by invariance. Projection gives level four, and row six is empty.
+This proves $\Gamma\le0$ for $m\le6$.
+
+Assume $m\ge7$. We use repeatedly the following consequence of
+\eqref{eq:loss}. In a tail ordered by degree, the length of a suffix
+is at most its target sum plus the tail deficit. After removing a
+leader the same rule applies with that leader's slack subtracted
+from the deficit.
+
+\paragraph{A leader at row four.}
+Write $F'=F-\ell_4$. For $c<A/8$ keep rows four and five, and
+$B_6\cap B_4$ in row six. For $l=5,6$, projection as above gives
+$|B_4\cup B_l|\le\alpha_4$, so row six loses at most $\ell_4$.
+If five is now a leader, answers on $F_5+(F_6\cap F_4)$ lie in
+$W$ with bits four and five zero, giving level five, and row six
+fits its own level. Otherwise rows five and six are each at most
+$\alpha_6$, so also fit. Repeated elements belong to $B_4$.
+Rows seven onward total at most $A/8+F'$. Thus $\Gamma\le A/8$.
+
+For $c\ge A/8$, keep row four alone or also $B_5\cap B_4$ in row five.
+In the latter plan row five loses at most $\ell_4+E_*$ by
+\eqref{eq:strong-rho}, and the remaining rows cost at most $A/4+F'$.
+By \eqref{eq:strong-credit},
+\begin{equation}\label{eq:strong-leader}
+ \Gamma\le\min(A/2-B,A/4+E_*-B).
+\end{equation}
+For $E_*=0$ this is at most $A/8$. Otherwise $E_*\le D-A/4$
+gives $\Gamma\le\min(A/2-c,s)$. If positive, then
+$A\ge4\Gamma$, $L\ge3\Gamma$, hence $\Gamma\le\Delta/7$.
+
+\paragraph{Neither a leader nor a leading triangle in the tail.}
+Write $b_v=r2^{d_v}$ and $F_d=F-\sum_{v\ge4}\ell_v$.
+Keeping row four alone or also $B_5\cap P$ in row five gives
+\[
+ \Gamma\le\min(A-b_4-2F_d-c,\ A-b_4-b_5-2F_d+s+t-c).
+\]
+Indeed the fifth row loses at most $d\le s+t$ in the second plan
+by \eqref{eq:triangle-tail}. Both lengths are at most $\alpha_5$.
+The triangle costs at most $A+s+t$ and the two bounds follow by
+subtracting retained row lengths from \eqref{eq:triangle-budget}.
+Apply the degree table to the tail with scale $A/8$.
+Except in its first line, substitution and $s+t-c\le c$ give
+$\Gamma\le\min(3A/16-c,A/16+c)\le A/8$.
+In the first line $b_4=b_5=A/4$ and $F_d\ge3A/16$.
+For $c<A/8$ keep both rows using the repeated-entry rule, giving
+$\Gamma\le A-b_4-b_5-2F_d\le A/8$.
+Otherwise keep four alone or also $B_5\cap B_4$. By
+\eqref{eq:strong-intersection} row five then loses at most
+$A/8+\ell_4+E_*$. The length from six onward minus $F$ is at
+most $A-b_4-b_5-2F_d-\ell_4\le A/8-\ell_4$.
+Together with \eqref{eq:strong-credit} this gives
+\eqref{eq:strong-leader} again.
+
+\paragraph{Two consecutive leading triangles.}
+Here rows four to six have cap $A/4-r$. With $F''$ the deficit after
+both triangles,
+\[
+ F=A/8+\ell_4+\ell_5+\ell_6+F'',\qquad
+ \sum_{v\ge7}u_v=A/8-(m-5)r-F''.
+\]
+Put $E=\min(E_*,A/8-r)$, valid in \eqref{eq:strong-intersection}
+since truncation only gives a nonpositive lower bound. For $c<A/8$
+we have $E=0$. Keep rows four and five, then as much of
+$B_6\cap B_5$ as fits in $\alpha_6=A/8-r$. Rows four and five fit
+jointly, the repeated entries belong to $B_5$, and row six loses at
+most $A/8+\ell_5$. Hence $\Gamma\le A/8$ by the repeated-entry rule.
+
+Take $c\ge A/8$. Keep row four and $B_5\cap B_4$ in row five.
+Row five loses at most $A/8+\ell_4+E$. Discarding from six onward
+and using \eqref{eq:strong-credit} gives
+\begin{equation}\label{eq:strong-credit2}
+ \Gamma\le3A/8+E-B .
+\end{equation}
+If $E=0$, choose a minimum-slack vertex of the second triangle
+as row four. In each of rows five and six keep as much as possible
+of its intersection with row four up to $\alpha_6$. Their union
+fits level five and their losses total at most $A/4+2\ell_4$.
+Since $2\ell_4\le\ell_4+\ell_5+\ell_6$, we have
+$\Gamma\le A/4-B\le A/8$.
+
+A second plan keeps row five and as much of $B_6\cap B_5$ as fits
+in $\alpha_6$, losing at most $A/8+\ell_5+E$ in row six.
+Trim row four to fit its union with $P\cup B_5$ into $w$.
+By \eqref{eq:triangle-tail} this is possible. The cost is at most
+$(|B_4\cup B_5|-d)_+\le(3A/8-r+E-d)_+$
+by \eqref{eq:strong-intersection}. The first three rows cost
+at most $A+d$, with $k,i,4,5$ protected by the prefix. Thus
+\[
+ \Gamma\le\max(d,3A/8-r+E)+A/8+E-L-(m-5)r .
+\]
+If the maximum is $d$, then $d\le L-c$ and $E\le c$ yield
+$\Gamma\le A/8$. Otherwise
+\begin{equation}\label{eq:strong-last}
+ \Gamma\le A/2+2E-L-(m-4)r .
+\end{equation}
+
+It remains to combine these bounds for $E>0$.
+Equation~\eqref{eq:strong-credit2} gives $\Gamma\le A/8+s$
+using $E\le D-A/4$. If $L\ge A/2$,
+\eqref{eq:strong-last} gives $\Gamma\le3A/4-L\le A/4$, while
+$\Delta\ge9A/8+L\ge13A/8$. If $L\le A/2$, use \eqref{eq:strong-h}
+in \eqref{eq:strong-last}. For $h=1$ this gives $\Gamma\le c$,
+to which we add $2\Gamma\le A/4+2s\le A/4+L-c$.
+For $h=2$ add $2\Gamma\le A/4+2s$ to $3\Gamma\le3L-2s-A/2$.
+For $h=3$ substitute directly. The respective upper bounds are
+\[
+ (A/4+L)/3,\qquad(3L-A/4)/5,\qquad L-A/4 .
+\]
+All three equal $A/4$ at $L=A/2$ and have slopes greater than $2/13$,
+so each is at most $(2/13)(9A/8+L)$. This proves
+$\Gamma\le2\Delta/13$ in every case.
+
+\subsection{Seven residual rows}
+Now $A=16r$. It suffices to show that $\Gamma>0$ implies
+$2\Gamma\le r$ and $\Delta\ge23r+3\Gamma$.
+
+With a leader at four, the other three rows have a leader and
+last two lengths totaling at most $r$, with last row empty, or
+each length is at most $r$ and $F'\ge r$. Thus $u_7\le F'$,
+$u_6+u_7\le r+F'$ and $u_5+u_6+u_7\le4r+F'$.
+For $c<2r$ the earlier plan gives $\Gamma\le0$.
+Otherwise \eqref{eq:strong-leader} sharpens to
+$\Gamma\le\min(4r-B,r+E_*-B)$. Positivity forces $E_*>0$,
+$c\le4r-\Gamma$ and $s\ge3r+\Gamma$. Hence $2\Gamma\le r$
+and $\Delta\ge16r+3s\ge25r+3\Gamma$.
+
+Without a leader or second leading triangle, if the two top tail
+degrees are two, the remaining two are at most one. Thus
+$u_6+u_7\le2r$, $u_5+u_6+u_7\le5r$ and $F\ge3r$ since the tail
+targets sum to $11r$. For $c<2r$ keep rows four and five with
+the repeated-entry rule. Otherwise keep only row four since
+$F+c\ge5r$. If the second degree is at most one, the last three
+rows total at most $3r$ and $F\ge5r$. Either way $\Gamma\le0$.
+
+With a second leading triangle, $u_7=0$ and
+$F=2r+\ell_4+\ell_5+\ell_6$. For $c<2r$ the earlier plan costs
+at most $2r+\ell_5\le F$ beyond the triangle budget $A+L$.
+For $c\ge2r$ and $E=0$ the minimum-slack plan gives
+$\Gamma\le2r-B\le0$. Otherwise keeping only four, or additionally
+$B_5\cap B_4$, gives $\Gamma\le\min(4r-B,3r+E-B)$
+by using $u_6\le3r$ in the latter plan. Thus $s\ge r+\Gamma$.
+The maximum in the second plan cannot be $d$, since that would
+give $\Gamma\le E-c\le0$. Hence \eqref{eq:strong-last} gives
+\[
+ 0<\Gamma\le5r+2E-L\le7r-L .
+\]
+For $h=1$, \eqref{eq:strong-h} gives $\Gamma\le c-3r$,
+so $L\ge2s+c\ge5r+3\Gamma$. Thus $4\Gamma\le2r$.
+For $h=2$ it gives $L\ge17r/3+2s/3+\Gamma\ge19r/3+5\Gamma/3$,
+so $4\Gamma\le r$ and again $L\ge5r+3\Gamma$.
+For $h=3$ it gives $\Gamma\le L-7r$, impossible.
+Hence $\Delta\ge18r+L\ge23r+3\Gamma$ as required.
+
+Integrality gives both floor terms of Theorem~\ref{th:strong}.
+For $m\le7$, positive $\Gamma$ gives
+$\Delta\ge23r+3\Gamma\ge49\Gamma$, hence $D_1\le(149/49)\Delta$.
+For $m\ge8$ with a leading triangle one has $\Delta\ge A\ge32r$.
+Together with the cases already proved this completes the theorem.
+\hfill$\square$

@@ -1,0 +1,20 @@
+q 2 profiles 3 {'basic': 3}
+q 3 profiles 27 {'basic': 27}
+  triangle d (2, 2, 2, 0) s (3, 3, 3, 0) delta 2
+q 4 profiles 483 {'basic': 482, 'triangle': 1}
+  triangle d (3, 3, 3, 0, 0) s (6, 7, 7, 0, 0) delta 6
+  triangle d (3, 3, 3, 0, 0) s (7, 7, 7, 0, 0) delta 5
+  triangle d (3, 3, 3, 1, 0) s (4, 7, 7, 1, 0) delta 7
+  triangle d (3, 3, 3, 1, 0) s (5, 7, 7, 1, 0) delta 6
+  triangle d (3, 3, 3, 1, 0) s (6, 6, 7, 1, 0) delta 6
+  triangle d (3, 3, 3, 1, 0) s (6, 7, 6, 1, 0) delta 6
+  triangle d (3, 3, 3, 1, 0) s (6, 7, 7, 0, 0) delta 6
+  triangle d (3, 3, 3, 1, 0) s (6, 7, 7, 1, 0) delta 5
+  triangle d (3, 3, 3, 1, 0) s (7, 6, 7, 1, 0) delta 5
+  triangle d (3, 3, 3, 1, 0) s (7, 7, 6, 1, 0) delta 5
+  triangle d (3, 3, 3, 1, 0) s (7, 7, 7, 0, 0) delta 5
+  full d (3, 3, 3, 1, 0) s (7, 7, 7, 1, 0) delta 4
+  triangle d (4, 2, 2, 2, 0) s (15, 3, 3, 3, 0) delta 2
+q 5 profiles 18867 {'basic': 18854, 'triangle': 12, 'full': 1}
+total 19380 {'basic': 19366, 'triangle': 13, 'full': 1}
+PASS

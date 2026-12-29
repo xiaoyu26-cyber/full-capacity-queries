@@ -1,0 +1,4 @@
+dominant vertices 19 max(5z-1-x-6y-f) 0 at ('3/8', '3/16', '1/2')
+second_triangle vertices 20 max(5z-1-x-6y-f) -3/40 at ('3/10', '3/20', '9/20')
+other vertices 14 max(5z-1-x-6y-f) -1/8 at ('1/4', '1/8', '3/8')
+PASS

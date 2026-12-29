@@ -1,0 +1,16 @@
+rounds 1 [(129, (5,))]
+rounds 2 [(57, (2, 3)), (65, (1, 4)), (73, (3, 2)), (99, (4, 1))]
+rounds 3 [(41, (1, 1, 3)), (41, (1, 2, 2)), (49, (2, 1, 2)), (51, (1, 3, 1)), (51, (2, 2, 1)), (71, (3, 1, 1))]
+rounds 4 [(33, (1, 1, 1, 2)), (35, (1, 1, 2, 1)), (39, (1, 2, 1, 1)), (47, (2, 1, 1, 1))]
+rounds 5 [(31, (1, 1, 1, 1, 1))]
+3 sources all 65536 ordered pairs of truth tables; feasible by total dependence {5: 432, 6: 2448}
+7-source priority code assignments {17: 288, 18: 1296, 19: 1296, 20: 1440, 21: 720}
+batch 1 oriented graphs 1 tight graphs 1
+batch 2 oriented graphs 3 tight graphs 2
+batch 3 oriented graphs 27 tight graphs 6
+batch 4 oriented graphs 729 tight graphs 24
+batch 5 oriented graphs 59049 tight graphs 120
+literal matrix probes g,r 3 1 branch answers 32
+literal matrix probes g,r 6 2 branch answers 256
+literal matrix probes g,r 7 1 branch answers 1536
+PASS

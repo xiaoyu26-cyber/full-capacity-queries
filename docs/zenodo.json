@@ -1,0 +1,27 @@
+{
+  "title": "Input Dependence and Stability of Optimal Parallel Queries under a Bounded-Support Criterion",
+  "creators": [
+    {
+      "name": "Li, Hualei",
+      "given_name": "Hualei",
+      "family_name": "Li",
+      "type": "personal"
+    }
+  ],
+  "description": "A deterministic query protocol must leave a common completion with at most K distinct supports per step. We charge each answer bit for the sources needed to determine it. At capacity g = r(2^q − 1), with r = floor(log₂(K + 1)), we determine the minimum worst-case cost for every schedule of the minimum q bits. In one batch, optimal dependency sets form a chain with prescribed sizes. At excess cost Δ, the total deviation of the sorted sizes is at most 3Δ, and some optimal chain differs in at most 2Δ entries per row. Both constants are sharp. The minimum total number of edits is at most (43/13)Δ and at most 3Δ in several regimes. We also determine when equal row lengths first allow different edit distances for K = 2 and q ≥ 4. Our proofs use a linear encoding of transcripts and an oriented graph of the invariances of answer bits.",
+  "version": "1.0.0",
+  "keywords": [
+    "Parallel queries",
+    "Boolean functions",
+    "stability",
+    "nested sets",
+    "combinatorial search"
+  ],
+  "resource_type": "Publication",
+  "publication_type": "Preprint",
+  "language": "English",
+  "publication_date": null,
+  "license": null,
+  "doi": null,
+  "related_repository": "https://github.com/xiaoyu26-cyber/full-capacity-queries"
+}

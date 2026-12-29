@@ -1,0 +1,10 @@
+marker systems 130 nonempty candidate families 31938
+B4.5 six-candidate example: exact peak 3
+matrix tests g,h 2 4 answers 448
+matrix tests g,h 3 6 answers 6656
+matrix tests g,h 4 2 answers 1536
+matrix answers total 8640
+OR batch minimax g 2 schedules 7
+OR batch minimax g 3 schedules 7
+OR batch minimax g 4 schedules 7
+PASS

@@ -1,0 +1,11 @@
+m 3 prefix-compatible nontriangle lists 3
+m 4 prefix-compatible nontriangle lists 12
+m 5 prefix-compatible nontriangle lists 43
+m 6 prefix-compatible nontriangle lists 153
+m 7 prefix-compatible nontriangle lists 554
+m 8 prefix-compatible nontriangle lists 2027
+m 9 prefix-compatible nontriangle lists 7486
+m 10 prefix-compatible nontriangle lists 27864
+m 11 prefix-compatible nontriangle lists 104390
+m 12 prefix-compatible nontriangle lists 393199
+PASS

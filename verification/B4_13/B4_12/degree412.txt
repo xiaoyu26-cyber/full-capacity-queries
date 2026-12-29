@@ -1,0 +1,11 @@
+n 4 compatible nontriangle profiles 12
+n 5 compatible nontriangle profiles 43
+n 6 compatible nontriangle profiles 153
+n 7 compatible nontriangle profiles 554
+n 8 compatible nontriangle profiles 2027
+n 9 compatible nontriangle profiles 7486
+n 10 compatible nontriangle profiles 27864
+n 11 compatible nontriangle profiles 104390
+n 12 compatible nontriangle profiles 393199
+total 535728
+PASS

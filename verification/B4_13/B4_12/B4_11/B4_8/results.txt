@@ -1,0 +1,13 @@
+prefix-compatible degree lists q=2..11: 200382
+witness q,r 3 1 cases 128 sizes [6, 6, 6] cost 18
+distance to optimal chains q=3: total 3, maximum 2
+witness q,r 3 2 cases 16384 sizes [12, 12, 12] cost 36
+witness q,r 4 1 cases 38 sizes [8, 14, 14, 14] cost 50
+witness q,r 5 1 cases 70 sizes [16, 24, 30, 30, 30] cost 130
+witness q,r 5 2 cases 364 sizes [32, 48, 60, 60, 60] cost 260
+independent 3-cube completion count per slice [1, 1, 4, 8, 4, 6, 19, 32, 1, 6, 30, 71, 39, 52, 152, 229]
+override 17 -> 1 nested False
+override 24 -> 8 nested True
+literal matrix tests g 7 answers 384
+literal matrix tests g 31 answers 2485
+PASS

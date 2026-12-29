@@ -1,0 +1,4 @@
+b 0 single ranks [8, 8, 4, 1] rank(2,3) 16 loss-distance 5
+b 1 single ranks [8, 8, 4, 1] rank(2,3) 32 loss-distance 7
+B4.10 examples 38
+arbitrary binary tables 64 + 150 PASS

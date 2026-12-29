@@ -1,0 +1,327 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,array}
+\usepackage[margin=27mm]{geometry}
+\usepackage{microtype}
+\usepackage[hidelinks,pdfauthor={Hualei Li}]{hyperref}
+\hypersetup{pdfsubject={Mathematics preprint, version 1.0.0},
+pdfkeywords={Parallel queries, Boolean functions, stability, nested sets, combinatorial search}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}\newtheorem{example}[theorem]{Example}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\wt}{\operatorname{supp}}
+\newcommand{\codim}{\operatorname{codim}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\diff}{\mathbin{\triangle}}
+\newcommand{\heading}[1]{\par\smallskip\noindent\textit{#1.}\enspace}
+\author{Hualei Li}
+\date{\small Preprint \quad v1.0.0}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\widowpenalty=10000
+\clubpenalty=10000
+\allowdisplaybreaks[2]
+\title{Input Dependence and Stability of Optimal Parallel Queries under a Bounded-Support Criterion}
+\hypersetup{pdftitle={Input Dependence and Stability of Optimal Parallel Queries under a Bounded-Support Criterion}}
+\begin{document}
+\maketitle
+\begin{abstract}
+A deterministic query protocol must leave a common completion with at most $K$ distinct supports per step. We charge each answer bit for the sources needed to determine it. At capacity $g=r(2^q-1)$, with $r=\lfloor\log_2(K+1)\rfloor$, we determine the minimum worst-case cost for every schedule of the minimum $q$ bits. In one batch, optimal dependency sets form a chain with prescribed sizes. At excess cost $\Delta$, the total deviation of the sorted sizes is at most $3\Delta$, and some optimal chain differs in at most $2\Delta$ entries per row. Both constants are sharp. The minimum total number of edits is at most $(43/13)\Delta$ and at most $3\Delta$ in several regimes. We also determine when equal row lengths first allow different edit distances for $K=2$ and $q\ge4$. Our proofs use a linear encoding of transcripts and an oriented graph of the invariances of answer bits.
+\end{abstract}
+\noindent\textbf{Keywords.} Parallel queries, Boolean functions, stability, nested sets, combinatorial search.
+
+\section{Introduction}
+With 31 binary sources and a support budget of two, five answers suffice to certify success. They can all be requested at once. How much more must these answers depend on the input if earlier answers are unavailable? The minimum total number of dependencies jumps from 31 to 129. A second question is whether a cost of 130 still forces approximately the same pattern of dependencies.
+
+The round constraint is familiar in search for an excellent element~\cite{gv} and in single element recovery~\cite{ack}. Here one may certify a short list of nonzero patterns instead of identifying a specific hit, and a bit may be any Boolean function in the lower bound. Our resource is the sum of input dependencies at fixed transcript length. Two related matrix problems are the rearrangement of a binary matrix towards nested form~\cite{bs} and chain editing, in which one changes edges until one side of a bipartite graph has nested neighborhoods~\cite{sb}. Our target sizes are prescribed by the optimum of the query problem. We count changes of individual entries, keeping the identity of each source fixed across rows.
+
+Section~\ref{sec:model} gives the reduction. Section~\ref{sec:batch} solves the cost problem. Sections~\ref{sec:sharp} and~\ref{sec:total} treat stability, where distinguishing row lengths from the identities of their entries is essential.
+\section{The query model and a linear reduction}\label{sec:model}
+Write $[g]=\{1,\ldots,g\}$. An input consists of a hit vector $x\in\F^g$ and a receiver string $z\in\F^{2g}$. Every pair is allowed. Each query returns one deterministic bit without error. In a batch, all questions are chosen before any of its answers are known. There is no other observation. Fix $2\le K\le 2^g-1$ and put
+\[
+r=\lfloor\log_2(K+1)\rfloor,\qquad r(2^{q-1}-1)<g\le r(2^q-1),\qquad q\ge2.
+\]
+A nonempty leaf $H$ (the inputs giving one complete transcript) is acceptable if at least one of the following holds:
+\begin{enumerate}
+\item the receiver string is constant on $H$,
+\item $|H|\le K$,
+\item $x=0$ throughout $H$,
+\item there is a set $T\subseteq [g]$ such that $P=\{x|_T:(x,z)\in H\}$ satisfies $0\notin P$ and $|P|\le K$.
+\end{enumerate}
+Call $T$ in the last condition a \emph{witness}. For instance, a class on which $(x_1,x_3)$ ranges over $01,10$ has a witness for $K=2$, even if no particular bit is always one. Appendix~\ref{app:model} derives these rules from a common completion problem and realizes the queries used below as matrix tests.
+
+For a full-domain question $f_i$, its dependency set $D_i$ consists of those sources whose single flip can change the answer, for some fixed settings of the other sources and receivers. Write
+\[
+ S_i=[g]\setminus D_i,\quad s_i=|S_i|,\qquad C=\sum_{i=1}^q|D_i|=qg-\sum_{i=1}^q s_i.
+\]
+A source read by three bits costs three units. Receiver coordinates are free. We count neither circuit size nor the time needed to evaluate a query.
+
+\begin{lemma}[Avoiding a leaf]\label{lem:avoid}
+For any successful scheme of at most $q$ bits there is a fixed receiver string such that, after flipping output bits to send $x=0$ to $0$, the following statements hold. On this slice, only the zero hit vector gives the zero transcript. There is an injective linear map
+\[
+ L:\F^g\longrightarrow E=\bigoplus_{c\in\F^q\setminus\{0\}}\F^r
+\]
+such that the transcript $G(y)$ at $y=Lx\ne0$ selects a nonzero block, i.e.\ $y_{G(y)}\ne0$. Empty classes may be assigned zero blocks.
+\end{lemma}
+\begin{proof}
+Pad shorter paths by constant bits. Leaves of the first two types meet at most $2^qK<2^{2g}$ receiver strings in total. Indeed, $2g\ge q+r+1$ by the strict lower bound on $g$ ($g\ge r+1$ at $q=2$, and the minimum $2g$ increases by at least two per increment of $q$), and $K<2^{r+1}$. Fix a string outside this union. Normalize by adding the transcript of zero modulo two, a relabeling that preserves histories and dependencies. Only the third type can contain zero, and every other nonempty class has a witness.
+
+For each such class choose a linear subspace $B\le\F^T$ maximal under inclusion subject to $B\cap P=\varnothing$. Every nonzero coset meets $P$: otherwise its union with $B$ would be a larger admissible subspace over the binary field. Thus $2^{\codim B}-1\le K$. Pull back the quotient map by restriction to $T$ and pad its output to $r$ coordinates. This is the block for the class and is nonzero on it. The common kernel is trivial, since a nonzero input has to be in some nonzero class.
+\end{proof}
+
+In particular, at least $\lceil g/r\rceil+1$ leaves are needed, so $q$ is minimal. To attain $q$, split the sources into $\lceil g/r\rceil$ groups of size at most $r$. Report the largest index of a hit group, with zero for no hit. The selected group gives at most $2^r-1$ nonzero patterns. Each output bit is a disjunction of at most $g$ conjunctions: a source hits and all groups of higher priority miss, with a term only when the group's code has that bit set. This construction uses a single batch.
+\section{Optimal cost for each batch schedule}\label{sec:batch}
+Throughout the rest of this paper $g=r(2^q-1)$. The map in Lemma~\ref{lem:avoid} is now invertible. For a question $f$ posed on a history $H$, let $d_H(f)$ be the least size of a set $P$ such that equal $z$ and equal $x|_P$ imply equal answers among inputs of $H$. This definition allows correlations introduced by history. All questions in a batch use the same prior $H$. Add the costs along a path and take the worst path.
+
+\begin{theorem}\label{th:rounds}
+For positive batch sizes $p_1,\ldots,p_b$ summing to $q$, set $t_i=\sum_{j>i}p_j$. The minimum worst-path cost is
+\[
+ \boxed{r\sum_{i=1}^b 2^{t_i}\big((p_i-1)2^{p_i}+1\big).}
+\]
+For a bound on the number of batches, minimize over the allowed compositions of $q$. Choosing batch sizes adaptively cannot improve that minimum.
+\end{theorem}
+\begin{proof}
+Use groups numbered from 1 through $2^q-1$, each of size $r$, reporting the maximum hit index from high to low bits. Within a known prefix, the next $p$ bits divide the indices into $2^p$ intervals of at most $2^t$ groups, for $t$ later bits. The bit of weight $2^j$ only needs intervals numbered at least $2^j$. A term for a source in a qualifying interval requires its hit and misses in all higher intervals of this prefix. Thus the bit costs at most $r2^t(2^p-2^j)$. Summing proves the upper bound.
+
+For the lower bound take the zero path of Lemma~\ref{lem:avoid}. For a batch of size $p$ retain only blocks whose labels have all previous bits zero. Every point in this subspace $W$ follows the given history by the selection rule. Group its blocks by their current $p$ bits $a$. The zero group has dimension $d_0=r(2^t-1)$ and each nonzero group has dimension $M=r2^t$. A sufficient set of $k_i$ physical sources for bit $i$ defines a subspace $U_i\le W$ by setting those source coordinates to zero in $L^{-1}y$. Then $\dim U_i\ge\dim W-k_i$, and translation by $U_i$ preserves $G_i$ on $W$.
+
+Split $u\in U_i$ into $u_0+u_1$ according to bit $i$ of $a$. If $u_1\ne0$, then $G_i(u_1)=1$ but $G_i(u_0)=0$. They differ by $u$, which is impossible. Thus $U_i$ vanishes on the entire one side of bit $i$.
+
+Draw $i\to j$ if $G_j(u)=1$ for some $u\in U_i$ within this batch. There are no loops. Opposite edges witnessed by $u\in U_i,v\in U_j$ force both bits at $u+v$ to be one by translation invariance, yet neither vector has a block with both bits one. Thus there are no opposite edges. If $N_i$ is the out-neighborhood and $d_i=|N_i|$, projection of $U_i$ onto the groups with $\wt(a)\subseteq N_i$ is injective: any nonzero kernel vector would have no block it could select. Consequently
+\[
+ \dim U_i\le d_0+M(2^{d_i}-1),\qquad k_i\ge M(2^p-2^{d_i}).
+\]
+A vertex together with any subset of its out-neighbors gives a nonempty subset that cannot arise from another vertex. Hence $\sum_i 2^{d_i}\le2^p-1$. Summing gives the claimed batch cost. These lower bounds all hold on the same path, even if its batch sizes are chosen during the protocol. In that case the path itself supplies an allowed composition.
+
+For a fixed schedule attaining the minimum, every batch on this path must attain equality throughout. Every nonempty subset has a vertex pointing to all others in the subset. Successively removing such a vertex orders the batch as a transitive tournament, with degrees $p-1,\ldots,0$. In particular the costs there are exactly $M(2^p-2^{d_i})$ and the indicated projections are onto. This is a necessary condition on the chosen path. We give a full characterization of the dependency tables for a single batch below.
+\end{proof}
+
+\begin{center}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Batches for $g=31$, $K=2$ & One optimal schedule & Cost\\
+\midrule
+One & $5$ &129\\
+Two & $2+3$ &57\\
+Three & $1+2+2$ &41\\
+Four & $1+1+1+2$ &33\\
+Five & $1+1+1+1+1$ &31\\
+\bottomrule
+\end{tabular}
+\end{center}
+These entries follow by minimizing over the 16 ordered compositions of five. For example, the two batches can cost $16+24$ and $4+6+7$.
+
+\begin{cor}[Equality in one batch]\label{cor:chain}
+The minimum is $C_* = r((q-1)2^q+1)$. Exactly the following tables occur at equality, up to row permutation:
+\[
+ S_1\supseteq S_2\supseteq\cdots\supseteq S_q,\qquad |S_i|=a_i:=r(2^{q-i}-1).
+\]
+\end{cor}
+\begin{proof}
+Use $U_i=L(\F^{S_i})$, with coordinate subspaces embedded by zero extension. In the subset count every nonempty subset must have a vertex pointing to all its other elements. Repeatedly remove such a vertex. In that order $d_i=q-i$ and all dimension bounds are equalities. The first space fills the blocks whose first bit is zero. The first output vanishes exactly on this space: subtract the component there and use the selection rule. No later space can point back, so all later spaces lie inside it. Restricting to this space repeats the argument for the second bit, and inductively for all bits. Inverting $L$ gives the chain. Conversely the priority construction realizes these sizes, since each counted source can change the bit either alone or by overriding a lower hit. A permutation of sources realizes every such chain.
+\end{proof}
+The answer functions need not be unique. For matrix tests the same minimum holds if one charges for unequal source guard pairs. Equal guards allow the two columns to be swapped without changing feasibility, while the construction makes the guards identical for every unused source.
+
+\section{Two sharp stability estimates}\label{sec:sharp}
+For a successful one-batch scheme put $\Delta=C-C_*=\sum_i(a_i-s_i)$. An optimal target chain $T$ has sizes $a_i$ as in Corollary~\ref{cor:chain}. Minimize over row orders and such chains, separately for each distance:
+\[
+ D_{\rm size}=\min\sum_i|s_i-a_i|,\quad
+ D_\infty=\min\max_i |S_i\diff T_i|,\quad
+ D_1=\min\sum_i|S_i\diff T_i|.
+\]
+Here and below a row permutation is applied to the input table before comparison. The first minimum pairs lengths in sorted order by the two-term exchange inequality. Each column represents the same physical source in every row.
+
+\begin{theorem}\label{th:sharp}
+One has $D_{\rm size}\le3\Delta$ and $D_\infty\le2\Delta$. Neither coefficient can be decreased uniformly.
+\end{theorem}
+\begin{proof}
+Fix a receiver slice as above and use $U_i=L(\F^{S_i})$ for the global ignored sets. Even if the slice has additional invariances these spaces suffice. Order the graph of Theorem~\ref{th:rounds} by decreasing out-degree. Put $b_i=r(2^{d_i}-1)\ge s_i$. For each $k$ the first $k$ degrees sum to at most $\binom{k}{2}+k(q-k)=\sum_{i\le k}(q-i)$. Match each unit above $q-j$ in row $j$ to an earlier unused deficit unit. A lost unit in row $i$ is worth at least $r2^{d_i}$, and a gained one in row $j$ at most $r2^{d_j-1}$. Each loss pays at least twice its matched gain. Lowering $b_i$ to $s_i$ preserves the inequality. With $v_+=\max(v,0)$ this gives
+\begin{equation}\label{eq:loss}
+ \sum_i(a_i-s_i)_+\ge2\sum_i(s_i-a_i)_+,\quad
+ \sum_i(a_i-s_i)_+\le2\Delta,\quad\sum_i(s_i-a_i)_+\le\Delta .
+\end{equation}
+This proves the length estimate.
+
+Remove successive vertices pointing to every remaining vertex until none exists. Let $p$ be the prefix length, $m=q-p$, $H=\sum_{i\le p}(a_i-s_i)$ and $E'=\Delta-H$. Prefix deficits are nonnegative. No remaining vertex points back, so \eqref{eq:loss} holds on the remainder with excess $E'\ge0$.
+
+Let $Z_i$ retain only blocks with first $i$ bits zero, $V_i=\bigcap_{h\le i}U_h\subseteq Z_i$, $C_i=\bigcap_{h\le i} S_h$ and $e_i=a_i-\dim V_i=a_i-|C_i|$. Start at $Z_0=V_0=E$, $C_0=[g]$, $a_0=g$. For $i\le p$ and $j>i$,
+\begin{equation}\label{eq:prefix}
+ |S_j\setminus C_i|\le e_i,\qquad e_i\le H.
+\end{equation}
+Indeed project $U_j$ to $Z_i/V_i$ by coordinate projection followed by quotient. If $v$ projects into $V_i$ with component $w$, the first $i$ bits of $G(v+w)$ remain zero since there is no edge back and $w$ preserves them. But $v+w$ has no block with these bits zero, hence $v=w$. The kernel is $U_j\cap V_i$. The spaces use the same transformed coordinate basis, so rank gives the first bound. Setting $j=i+1$ yields $e_{i+1}\le e_i+a_{i+1}-s_{i+1}$, proving the second within the prefix. Starting at $T_0=[g]$, choose $T_i\subseteq T_{i-1}$ of size $a_i$ containing $C_i$. Its row error is at most $2e_i-(a_i-s_i)\le2H$.
+
+If $m>0$ then $m\ge2$. Write $A_j=r(2^{m-j}-1)$ and $B_j=S_{p+j}$. The maximum degree is at most $m-2$, so $|B_j|\le A_2$. The first deficit is at least $r2^{m-2}$, hence $2E'\ge r2^{m-2}$. To ensure row error at most $2\Delta$, retain any
+\[
+ l_j=\max\{0,\lceil(A_j+|B_j|-2\Delta)/2\rceil\}
+\]
+elements of $B_j\cap T_p$. There are enough by \eqref{eq:prefix} and $A_j-|B_j|\le2E'$. For $j\ge2$, $|B_j|\le2E'-r$ implies $l_j\le\lfloor A_j/2\rfloor$. The lengths at least halve, so $\sum_{k\ge j}l_k\le A_j$ there. Also $l_1\le A_2$ and $2A_2\le A_1$. Fill the target sets successively, each containing all elements reserved for it or any later row. This gives the required chain. Sharpness follows from the example below.
+\end{proof}
+
+\begin{example}[Seven sources]\label{ex:seven}
+Take $q=3,K=2$. If any source numbered 5 through 7 hits, output the greatest hit index. Otherwise let $a,b,c,d$ denote the hits of sources 1 through 4 and use the following bits in increasing weight:
+\[
+ f_1=c\lor(a\land\neg d),\quad
+ f_2=(c\land\neg a)\lor(\neg c\land b),\quad
+ f_4=\neg c\land\neg b\land d.
+\]
+The low-input table, indexed by $dba$, is
+\[
+\begin{array}{c|rrrrrrrr}
+ &000&001&010&011&100&101&110&111\\\hline
+ c=0&0&1&2&3&4&4&2&2\\
+ c=1&3&1&3&1&3&1&3&1
+\end{array}
+\]
+Code 3 guarantees exactly one hit among sources 1 and 3. Every other nonzero code certifies its own source. Each formula, including the priority cases, uses at most seven terms. The ignored sets are $\{2\},\{4\},\{1\}$, giving $\Delta=1$ and $D_{\rm size}=3$. The target $\{1,2,4\},\{4\},\varnothing$ has errors $2,0,1$. No first target can cost less than two edits, so $D_\infty=2$ and $D_1=3$.
+
+Replacing each source by an OR of $r$ sources and taking $K=2^{r+1}-2$ scales all distances and the excess by $r$: the exceptional witness now has $2(2^r-1)$ patterns. In expanding the low terms each contains at most one positive literal. The same construction therefore fits the matrix tests for every $r$.
+\end{example}
+
+\section{How many entries must be changed in total?}\label{sec:total}
+Put $\lambda=\min\sum_i |S_i\setminus T_i|$ with the same freedom of order. Then
+\begin{equation}\label{eq:edit}
+ D_1=\Delta+2\lambda.
+\end{equation}
+In a fixed order one may retain subsets $R_i\subseteq S_i$ in a chain exactly when $|\bigcup_{j\ge i}R_j|\le a_i$ for all $i$. Necessity follows by nesting. For sufficiency, fill each $T_i$ inside its predecessor, including the indicated union. We prove a uniform estimate that avoids a factor of $q$ in summing row errors. Retain the notation of the preceding proof.
+
+\begin{lemma}[Keeping a prefix]\label{lem:prefix}
+If $H<r2^{q-n}$ for $0\le n\le q$, then for $1\le i\le\min(p,n)$,
+\[
+ \left|C_i\cup\bigcup_{j=i}^n S_j\right|\le a_i .
+\]
+Moreover every vector in $V_i+\sum_{j=i}^n U_j$ has its first $i$ output bits zero.
+\end{lemma}
+\begin{proof}
+If $y\ne0$ is supported on blocks having a one at every index of $J$, the output at $y+\sum_{j\in J}v_j$, $v_j\in U_j$, selects a block of $y$. Induct on $|J|$. Omitting each $v_j$ in turn, the induction hypothesis forces bit $j$ to be one, and adding it back preserves this bit. No $v_j$ contributes to a block with all those ones.
+
+Now consider a vector in the stated sum and a bit $h\le i$. Drop its $V_i$ summand and any $U_h$ summand without changing the bit. The remaining indices are $J=\{i,\ldots,n\}\setminus\{h\}$. For $J$ empty the bit is zero. Otherwise the blocks in $Z_h$ with all $J$ bits one have dimension $r2^{q-h-|J|}\ge r2^{q-n}>e_h$. There is a nonzero vector $y$ there in $V_h$. Add it without changing bit $h$. The preceding observation forces selection from $y$, proving the bit zero. Projection of the sum to $Z_i$ is therefore injective. Its dimension equals the cardinality claimed, by the common basis. For a fixed $i$ this uses only $\max_{h\le i} e_h<r2^{q-n}$. The proof also works with any $n-i$ distinct later rows in place of $i+1,\ldots,n$.
+\end{proof}
+
+\begin{lemma}[Three leading vertices]\label{lem:triple}
+Renumber the remaining $m$ rows locally, writing $B_j=S_{p+j}$, $F_j=U_{p+j}$, $A=r2^{m-3}$. If $m\ge3$, $H<A$ and the first three residual degrees are all $m-2$, then
+\[
+ |B_1\cap B_2\cap B_3|\ge A-r-\ell,\qquad
+ \ell=\sum_{j=1}^3(2A-r-|B_j|).
+\]
+\end{lemma}
+\begin{proof}
+The three vertices use all three internal edges and every edge out to the rest, so they form a directed cycle. Their three out-neighborhood projections all include the space $W=Z_{p+3}$ of dimension $A-r$. Inside $W$ the three images have a common intersection of dimension at least $A-r-\ell$, by the sum of codimensions. Lift a common vector $z$ uniquely to $v_j\in F_j$ under each projection. Each has $W$ component $z$ and returns zero on all three cycle bits, since the only selectable components of its projection are in $W$.
+
+All sums of these lifts have zero prefix by Lemma~\ref{lem:prefix} with $n=p+3$ (trivial if $p=0$). If $v_i\ne v_j$, their sum loses the $W$ component, keeps bits $i,j$ zero, and must return one on the third bit. Adding the third lift preserves that one. If all three lifts differ, their sum requires three ones on the cycle, where no lift has a component. If exactly two agree, the sum equals a single lift, which has all cycle bits zero. Both cases are impossible. The common lifts give the intersection claimed.
+\end{proof}
+
+\begin{theorem}\label{th:five}
+For all parameters at capacity, $D_1\le 5\Delta$. If $\Delta<r$, then $D_1=\Delta$.
+\end{theorem}
+\begin{proof}
+It is enough to lose at most $2\Delta$ old entries of the ignored sets. If $m=0$ or $H\ge r2^{m-1}$, take the least $t\ge0$ with $r2^t>H$. Then $m\le t\le q$, since $H\le\sum_i a_i=r(2^q-1-q)<r2^q$. Lemma~\ref{lem:prefix} retains the first $q-t$ rows. The final $t$ rows have total size at most their target sum $r(2^t-1-t)$ by prefix deficits and the residual subset count. This costs at most $2H$ if $t>0$, and zero otherwise.
+
+In the remaining cases $m\ge2$, $H<4A$, where $A=r2^{m-3}$ may be half-integral. Write $\alpha_j=r(2^{m-j}-1)$, $u_j=|B_j|$. Each $u_j\le\alpha_2=2A-r$, the first deficit gives $E'\ge A$, and \eqref{eq:loss} gives $\sum_{j\ge3}u_j\le2A+E'$. Any retained parts of the first two rows inside $T_p$ fit simultaneously since $2\alpha_2\le\alpha_1$.
+\begin{itemize}
+\item If $2A\le H<4A$, use $n=p+1$ in Lemma~\ref{lem:prefix}, keeping the prefix and first residual row. Keep the second row inside $T_p$, losing at most $H$ by \eqref{eq:prefix}. Discarding the rest costs at most $2A+E'$, within the budget.
+\item If $H<2A$, take $n=p+2$ to keep both rows. For $m=2$ this finishes. If $H\ge A$ or $E'\ge2A$, discarding the remaining rows costs at most $2A+E'\le2\Delta$.
+\end{itemize}
+We are left with $m\ge3$, $H<A$, $E'<2A$. Use $n=p+3$ so all three sets fit inside $T_p$ before further restriction. Let $d'_j$ denote residual degrees, $\beta_j=r(2^{d'_j}-1)$, $E_d=\sum_j(\alpha_j-\beta_j)\le E'$, $L_d=\sum_j(\alpha_j-\beta_j)_+$. If $d'_2\le m-3$, the first two deficits total at least $3A$. In the unit matching of \eqref{eq:loss}, the highest unit of the first row costs $2A$ and can recover at most $A/2$, while other lost units recover at most half. Thus $E_d\ge L_d/2+A/2\ge2A$, impossible. Hence the first two degrees equal $m-2$.
+
+If $d'_3\le m-3$, the first loss of $2A$ still recovers at most $A/2$ as row two has no gain. Thus $E_d\ge3A/2$. Discarding rows from the third onward loses at most $\sum_{j\ge3}\beta_j=4A-(m-1)r-E_d\le5A/2\le2E'$. Otherwise use Lemma~\ref{lem:triple} to retain $\max(0,A-r-\ell)$ common elements in row three. This takes no extra space in rows one and two. Row three loses at most $A+\ell$. Later vertices cannot point to the cycle, so their total size is at most their target sum, at most $A-r$. The first three contribute $A+\ell$ to $E'$ and the rest contribute nonnegatively. This proves $\lambda\le2\Delta$.
+
+Finally, any nonempty remainder costs at least $r$ in excess: for $m\ge3$ use $E'\ge A$, and for $m=2$ both degrees vanish. Thus $\Delta<r$ gives $m=t=0$ in the first case.
+\end{proof}
+
+\subsection{Equal row lengths with different edit costs}
+Take $q=4$, $K=2$ and 15 sources. Consider the following ignored sets, whose realizability will be checked below:
+\begin{center}
+\begin{tabular}{@{}cccc@{}}
+\toprule
+Row & Scheme A & Scheme B & Dependencies\\
+\midrule
+1 & $\{1,4,5\}$ & $\{1,4,5\}$ &12\\
+2 & $\{1,8,9\}$ & $\{1,8,9\}$ &12\\
+3 & $\{2,3\}$ & $\{1,2\}$ &13\\
+4 & $\varnothing$ & $\varnothing$ &15\\
+\bottomrule
+\end{tabular}
+\end{center}
+Both have $\Delta=3$ and $D_{\rm size}=5$ since the target lengths are $7,3,1,0$. To spend only five edits, the two rows of size three have to occupy the first two places. The second must stay intact, while the third must retain one element inside the second. B can retain 1. In A the intersection is empty for either choice of second row. By \eqref{eq:edit} this costs at least two extra edits. The chain
+\[
+ \{1,2,3,4,5,8,9\},\qquad\{1,8,9\},\qquad\{1\},\qquad\varnothing
+\]
+achieves seven edits in A and five in B.
+
+Here are queries realizing the difference. Set aside source 1 and form seven pairs $\{2j,2j+1\}$, $1\le j\le7$. Apply Example~\ref{ex:seven} to the seven pair-hit indicators to get $k$. The first three answers are the bits of $k$ in increasing weight. The fourth bit $b$ is the hit of source 1 for $k=0$, the OR of sources 3 and 7 for $k=3$, and the hit of source $2k+1$ otherwise. Read the result as $2k+b$. Codes 6 and 7 certify exactly one hit in $\{2,6\}$ and $\{3,7\}$ respectively. Other nonzero codes certify the corresponding source.
+
+In A replace the result by 1 when $k=4$ and source 1 hits. In B replace it by 3 when $k=5$ and source 3 hits. Both changes return a guaranteed hit. The supplied \texttt{cross.py} checks each version on all $2^{15}$ inputs by single flips and compares the formulas with disjunctions of $8,8,8,14$ terms. The separate \texttt{matrix49.py} checks the realized matrices. Extending by maximum-hit priority for sources numbered 16 or higher preserves the two distances: the new leading ignored sets are nested and contain all old sets. To attain the length lower bound each new leading row must stay at its own size in the sorted matching. The obstruction in A therefore persists.
+
+Propositions~\ref{prop:small} and~\ref{prop:family} in Appendix~\ref{app:threshold} put this example in context. For $\Delta\le3r$ we have
+\[
+ 0\le D_1-D_{\rm size}\le2(\Delta-2r)_+ .
+\]
+Thus for $K=2$ and $q\ge4$ the first possible gap occurs at $\Delta=3$. For general $r$, let $0\le t\le r$ be integral, $K=2^{r+1}-2$, $q\ge4$ and $2^{q-1}\ge4r+2t+1$. At $\Delta=2r+t$, one length vector with $D_{\rm size}=6r-t$ realizes every distance $6r-t+2b$ for integral $0\le b\le t$.
+
+\subsection{A uniform bound and the remaining question}
+Theorem~\ref{th:strong} in Appendix~\ref{app:strong} sharpens Theorem~\ref{th:five} to
+\[
+ D_1\le (43/13)\Delta .
+\]
+It also gives $D_1\le3\Delta$ when $\Delta\le23r+2$ or when $r=1$ and $m\le7$, where $m$ counts the rows remaining after the prefix removal in Theorem~\ref{th:sharp}. Other sufficient conditions are $m\le6$ or the absence of a leading triangle in the residual graph. For $K=2$, the conclusion includes $q\le7$ and also all $\Delta<32$. The refinement controls the number of discarded entries by analyzing the overlap of rows in successive directed triangles. Example~\ref{ex:seven} shows that three is necessary. Whether three suffices in general remains open here.
+
+\paragraph{Computational checks.}
+Run \texttt{python -B run\_checks.py} at the repository root. The checks include enumeration of the compositions of five, truth tables for the examples, matrix realizations, independent distance calculations, and finite checks of the inequalities used in the residual analysis. They do not test all query functions for arbitrary parameters. The arguments below supply the reductions from those parameters.
+\appendix
+\section{Common completion and matrix queries}\label{app:model}
+Here is a concrete realization of the criterion in Section~\ref{sec:model}. Positions $V$ are the $g$ sources and $2g$ receivers. A candidate chooses bits $\sigma_i$, with $\sigma_i=1-x_i$ at a source and $\sigma_j=z_j$ at a receiver. Each receiver $j$ has a mark $e_j$ writable by any source. Each source has a separate incoming mark from each receiver. Write $P_e$ for the writers of mark $e$. Let $W_i$ contain all incoming marks of $i$ and a private point $u_i$. With distinct identifiers $f_{ib}$ put
+\[
+ U=\bigcup_i W_i,\quad F=\{f_{ib}:i\in V,\ b\in\F\},\qquad
+ a_{ib}=W_i\cup\{f_{ib}\}\cup\{e:i\in P_e,\ b=0\}.
+\]
+The allowed left sets are arbitrary unions (including the empty union) of the numbered blocks and the sets $R_i=(U\setminus W_i)\cup F\cup\{t_i\}$, with separate tags $t_i$. Right generators are pairs $\{i,i'\}$ of target and partner, singleton guard columns $z_{ib}$, and one additional generator
+$A_\sigma=V\cup\{z_{i,\sigma_i}:i\in V\}$, identifying $V$ with the targets. A rectangle adds a left set to every column of a right generator. Feasibility for a candidate means that the specified matrix is exactly a union of rectangles from the left sets and its right generators.
+
+The formal goal at target $i$ is $R_i\cup U$, at $i'$ it is $R_i$, and at guard $z_{ib}$ it is the union of all numbered blocks except $a_{i,1-b}$. The base generators alone fill the guards, partners and $R_i$ on each target. This is the maximal base part, by the partner constraint. It may be added to every intermediate state. In a completion step the candidates can use different left supports on $A_\sigma$ but the visible result must coincide, and the number of distinct supports in that step is at most $K$. Any left set used on the additional generator must fit every selected guard. No tag can occur, and the identifiers exclude precisely the unapproved numbered blocks. Thus each candidate selects a union of $a_{i,\sigma_i}$ and adds it to all targets. Branches joined by union can be replayed successively, retaining the first result during the second replay.
+
+For a common completed set $I$, the mark at an unfinished position
+with writer set $P_e$ appears precisely when some
+$i\in I\cap P_e$ has $\sigma_i=0$. This is the only way it can enter
+that target before its owner is completed.
+The private points make the set of completed positions common to all candidates. New positions in any step cost at least the number of different patterns on them, by the identifiers, and selecting just these positions attains this cost whenever the resulting state is common.
+
+\paragraph{Necessity.}
+Exclude the first three leaf conditions. Before the first step completing any possibly hit source, no variable receiver can be finished: its separate mark at each unfinished source would reveal its value. At that step, if a receiver remains unfinished, its shared mark must now be present for every candidate, since it is present for at least one. The newly completed possibly hit sources give a witness, since no
+earlier completed source could have written the mark and their patterns
+number at most $K$ by the step budget. If all receivers are finished, a variable receiver forces all sources to be finished as well. Every variable position was then added in this step, costing $|H|>K$.
+
+\paragraph{Sufficiency.}
+For a fixed receiver string do receivers first, then sources singly. For at most $K$ candidates take all positions at once. With no hits complete the sources first. Given a witness, first complete it to turn on all shared marks, then finish the other sources and finally the receivers one at a time. Single positions cost at most two.
+
+\paragraph{A query is a separate feasibility test.}
+Fix receiver $j$. Set all targets to $R_j\cup\{e_j\}$ and partners to $R_j$. Use a list of at most $g$ consistent conjunctions, with arbitrary
+positive and negative literals. Assign at most one conjunction to each of the $g$ source blocks $a_{i0}$, disabling unused blocks. Guard $z_{\ell b}$ is the union of assigned blocks whose conditions are compatible with $\sigma_\ell=b$. Its singleton generator fills it. The base pairs cannot supply $e_j$. A block fits all selected guards exactly when its conjunction holds, by its private identifier. It then supplies the mark without exceeding any target. Conversely a union cannot fit unless each of its constituent blocks
+fits. The guards exclude every unassigned block by its identifier and
+every $R_i$ by its tag. This realizes the disjunction. No part of the query matrix is carried into the formal completion.
+
+\input{threshold}
+\input{strong}
+\section*{Authorship and assistance}
+Hualei Li is the sole author. OpenAI's ChatGPT and Codex provided substantial assistance with mathematical development, proof checking, programming, and writing. This manuscript is a preprint.
+
+\begin{thebibliography}{9}
+\bibitem{gv} D. Gerbner and M. Vizer.
+Rounds in a combinatorial search problem.
+\emph{Discrete Applied Mathematics} 276 (2020), 60--68.
+\href{https://doi.org/10.1016/j.dam.2019.11.016}{doi:10.1016/j.dam.2019.11.016}.
+\bibitem{ack} S. Assadi, D. Chakrabarty and S. Khanna.
+Graph connectivity and single element recovery via linear and OR queries.
+In \emph{29th Annual European Symposium on Algorithms}, LIPIcs 204 (2021), 7:1--7:19.
+\href{https://doi.org/10.4230/LIPIcs.ESA.2021.7}{doi:10.4230/LIPIcs.ESA.2021.7}.
+\bibitem{bs} A. Berger and B. Schreck.
+The isomorphic version of Brualdi's and Sanderson's nestedness.
+\emph{Algorithms} 10(3) (2017), article 74.
+\href{https://doi.org/10.3390/a10030074}{doi:10.3390/a10030074}.
+\bibitem{sb} J. Singleton and R. Booth.
+Rankings for bipartite tournaments via chain editing.
+Preprint (2021), \href{https://arxiv.org/abs/2101.02476}{arXiv:2101.02476}.
+\end{thebibliography}
+\end{document}

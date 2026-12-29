@@ -1,0 +1,14 @@
+logical inputs checked against all four formulas 73728
+q=4 delta=2, 32768 inputs, omitted sizes [5, 3, 1, 0] D1 2
+q=4 delta=2, 32768 inputs, omitted sizes [6, 1, 1, 1] D1 4
+r,t,b 1 0 0 smallest q from term bound 4 D_size 6 D1 6
+r,t,b 1 1 0 smallest q from term bound 4 D_size 5 D1 5
+r,t,b 1 1 1 smallest q from term bound 4 D_size 5 D1 7
+r,t,b 2 0 0 smallest q from term bound 5 D_size 12 D1 12
+r,t,b 2 1 0 smallest q from term bound 5 D_size 11 D1 11
+r,t,b 2 1 1 smallest q from term bound 5 D_size 11 D1 13
+r,t,b 2 2 0 smallest q from term bound 5 D_size 10 D1 10
+r,t,b 2 2 1 smallest q from term bound 5 D_size 10 D1 12
+r,t,b 2 2 2 smallest q from term bound 5 D_size 10 D1 14
+family parameters r=1..9, full grouped truth tables 219
+PASS

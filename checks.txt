@@ -1,0 +1,25 @@
+Schedules and seven-source example PASS
+B4_6/verify.py matches results.txt
+arithmetic PASS
+repair PASS
+seven PASS
+degree412 PASS
+bounds412 PASS
+sets412 PASS
+replay PASS
+audit47 PASS
+matching PASS
+cuts PASS
+degrees PASS
+B4.7 through B4.11 PASS
+B4.7 through B4.13 PASS
+Exact identities: 28 certificates on 11 basis vectors each
+Nontriangle degree profiles n=3..20: [3, 12, 43, 153, 554, 2027, 7486, 27864, 104390, 393199, 1487834, 5652085, 21545059, 82373196, 315770169, 1213322356, 4671904947, 18023258458]
+Four-tail graph counts: {'other': 613, 'leader': 108, 'cycle': 8}
+Seven-row scalar profiles with positive error bound: 280176
+Repair multiplicity checks (1..8 columns, 0..4 occurrences): 18020
+seven inputs 128 ignored (low bit first) [[2], [4], [1]] Delta, size, D1 (1, 3, 3)
+A inputs 32768 ignored (low bit first) [[], [1, 4, 5], [1, 8, 9], [2, 3]] Delta, size, D1 (3, 5, 7)
+B inputs 32768 ignored (low bit first) [[], [1, 4, 5], [1, 8, 9], [1, 2]] Delta, size, D1 (3, 5, 5)
+PASS
+Full capacity checks PASS

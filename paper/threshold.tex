@@ -1,0 +1,148 @@
+\section{When lengths cease to determine the edit distance}\label{app:threshold}
+
+Write $\lambda_0=\sum_i(s_{(i)}-a_i)_+$, with lengths sorted in
+nonincreasing order. Thus $D_{\rm size}=\Delta+2\lambda_0$.
+We give the details for the threshold stated in Section~\ref{sec:total}.
+All vertex orders below use the prefix of the proof of Theorem~\ref{th:sharp}.
+In Lemma~\ref{lem:prefix}, the conclusion at a particular index $i$
+needs only $\max_{k\le i} e_k<r2^{q-n}$, as the proof tests the bits
+through $i$ separately.
+
+\begin{lemma}\label{lem:last}
+Suppose $m=0$, $q\ge4$ and $\Delta\le3r$. For $h=q-3$, $i=h+1$,
+$j=h+2$ one has $|S_i\cup S_j|\le 3r+(e_h-2r)_+$.
+\end{lemma}
+\begin{proof}
+Write $\pi_t$ for projection to $Z_t$. Consider $w\in U_i,v\in U_j$
+with $\pi_i w=\pi_i v=u$ and put $x=w+v$. Then
+$\pi_h w=u$ and $\pi_h v=u+c$, where $c$ has only blocks with
+bits $(i,j)=(1,0)$. The blocks of $u$ have both bits zero.
+Suppose $x\ne0$. For $k<h$ the blocks in $Z_k$ with both bits one
+have dimension $r2^{q-k-2}\ge4r>e_k$. A nonzero vector there in
+$V_k$ can be added to $x$ without changing bit $k$. The simultaneous
+selection argument of Lemma~\ref{lem:prefix} forces this bit to be zero.
+Also $G_i(x)=G_i(v)=0$ since there is no backward edge.
+As $\pi_i x=0$, this leaves $G_h(x)=1$.
+
+Let $D\le Z_h$ consist of the blocks with both bits one.
+Its dimension is $2r$. If $D\cap V_h\ne0$, the same argument at $h$
+excludes nonzero $x$. Otherwise we claim that $u\in V_h+D$ implies $x=0$.
+Choose $d\in D$ with $z=u+d\in V_h$. Both lifts $w,v$ have zero
+prefix through $h$ in their answers, and adding $z$ preserves it.
+For $d=0$, $\pi_h(w+z)=0$ forces $w=z$, so $G_h(x)=G_h(v)=0$.
+For $d\ne0$, the projections of $v+z,w+z$ are $c+d,d$ respectively.
+They are nonzero and force bits $i,j$ respectively to one. Hence
+$G_i(x+z)=G_j(x+z)=1$ by invariance. If $x\ne0$, bit $h$ is also one.
+No summand of $w+v+z$ has a block with all three bits one.
+
+On the space of such pairs $(w,v)$ the map to $u+(V_h+D)$ therefore
+has kernel contained in that of the sum map. The latter has image
+$\ker(\pi_i|_{U_i+U_j})$, of dimension at most $e_h-2r$ in the
+disjoint case. The projection has rank at most $\dim Z_i=3r$,
+giving the assertion by the common coordinate basis.
+\end{proof}
+
+\begin{prop}\label{prop:small}
+If $\Delta\le3r$, then
+$0\le D_1-D_{\rm size}\le2(\Delta-2r)_+$.
+\end{prop}
+\begin{proof}
+Put $\tau=(\Delta-2r)_+$. We need $\lambda\le\lambda_0+\tau$.
+The residual bound $E'\ge r2^{m-3}$ for $m>0$ leaves $m=0,2,3,4$.
+
+\heading{No remainder}
+Here $\lambda_0=0$ and $S_q$ is empty. For $q=2$ there is nothing to
+discard. For $q=3$, projection onto $Z_1$ is injective on $U_1+U_2$
+because every sum has first answer zero by invariance and absence of
+a backward edge. This gives the required union bound.
+For $q\ge4$ use the notation of Lemma~\ref{lem:last} and write
+$H_h=\sum_{k\le h}(a_k-s_k)$. If $H_h<2r$, apply the local form of
+Lemma~\ref{lem:prefix} through $h$ with $n=q-1$.
+Lemma~\ref{lem:last} handles the next union, so everything fits.
+Otherwise retain through $i$ by Lemma~\ref{lem:prefix} with $n=q-2$
+and retain $S_j\cap S_i$ at $j$. The loss is at most
+$(3r-s_i)+(e_h-2r)_+\le\Delta-2r$.
+
+\heading{Two or three residual rows}
+For $m=2$ both rows are empty, and $H\le2r<4r$ allows $n=p$.
+For $m=3$ all residual lengths are at most $r$, $E'\ge r$ and $H\le2r$.
+Put a shortest residual row of length $u$ last. Every prefix row has
+length at least $7r-H$, so $\lambda_0\ge u$. If $H<2r$, use $n=p+2$.
+The first two residual rows fit targets $3r,r$ since their union has
+size at most $2r$. If $H=2r$, then $\tau=r$ and $n=p+1$ suffices,
+losing at most $u+r$.
+
+\heading{Four residual rows}
+Here $H\le r$, so take $n=p+3$. If the third largest degree is at most
+one, the lengths are bounded by $(3r,3r,r,r)$ in degree order.
+Their sum must be at least $11r-3r$, so all bounds are tight,
+$\tau=r$ and $\lambda_0\ge r$. Drop the last two rows.
+Otherwise the first three vertices form a cycle dominating the last,
+whose set is empty. Write $\ell$ for the sum of their slacks from $3r$.
+Then $E'=2r+\ell$, so $\ell\le\tau\le r$. By Lemma~\ref{lem:triple}
+retain $r-\ell$ common elements in the shortest cycle row, placed third,
+and keep the other two in full. Their union has size at most $6r$.
+The shortest length $u$ is at least $2r$ and matches the target $r$
+since prefix lengths are at least $15r-H$. Thus the loss
+$u-r+\ell$ is at most $\lambda_0+\tau$.
+\end{proof}
+
+\begin{prop}\label{prop:family}
+For $K=2^{r+1}-2$, integers $0\le b\le t\le r$, $q\ge4$ and
+$2^{q-1}\ge4r+2t+1$, one can realize the same length vector for all
+$b$ with $\Delta=2r+t$, $D_{\rm size}=6r-t$ and $D_1=6r-t+2b$.
+\end{prop}
+\begin{proof}
+Replace each of the fifteen sources in the paired construction by an
+$r$-set $X_j$ and use group ORs. Choose $P\subseteq X_1$,
+$Q\subseteq X_3$ of sizes $b,t-b$. Use the base code and redirect
+$k=4$ to output 1 when $P$ hits and $k=5$ to output 3 when $Q$ hits.
+The exceptional codes 6 and 7 each certify exactly one of two groups,
+giving at most $2(2^r-1)$ patterns. The ignored sets are
+\[
+ X_1\cup X_4\cup X_5,\quad X_1\cup X_8\cup X_9,\quad
+ (X_1\cup X_2\cup X_3)\setminus(P\cup Q),\quad\varnothing.
+\]
+Indeed, the first two bits are unchanged and the third acquires exactly
+the marked dependencies by testing at $k=4,5$. Old dependencies of this
+bit can be witnessed with groups 1 through 3 empty. For the fourth bit,
+odd groups work alone. Test an even group against a hit in group 1,
+except that group 8 is tested against a hit in group 3.
+
+For the core targets $(7r,3r,r,0)$ the minimum loss is $2r-t+b$.
+Putting a nonempty row last loses at least $3r-t$, and putting a row
+of size $3r$ third loses at least $2r$. In the remaining order the second
+and third rows retain at most $3r+(r-b)$ entries together by their
+intersection. Take the second target equal to the second row, the third
+inside it containing $X_1\setminus P$, and fill the first over the union
+of the first two. This attains the stated loss.
+
+For the term count let $y_j$ indicate a hit in $X_j$ and $A,B,C,D$ the
+first four pair indicators. In the absence of higher pairs, the base
+fourth bit is the disjunction
+\[
+\begin{aligned}
+ &(y_3 C)\lor(y_5 D\neg C)\lor(y_3\neg C\neg D)
+ \lor(y_5\neg C\neg A)\\
+ &\quad{}\lor(y_7\neg A)\lor(y_9\neg B\neg C)
+ \lor(y_1\neg A\neg B\neg C\neg D).
+\end{aligned}
+\]
+Here juxtaposition denotes conjunction. This follows by splitting on
+$C$ and using the low table. The first two terms cost $4r^2$ after
+expansion. The remaining five and three odd high groups cost $8r$
+with priority tests. Redirection adds the marked hit conjoined with
+$D\neg B\neg C$ under the same high misses, or with pair 5 hitting
+and higher pairs missing, costing $2rt$. The first three bits each use
+$8r$ terms by the seven-source formulas, with extra negative tests for
+the two redirections in the third bit.
+
+For $q>4$ give groups $16,\ldots,2^q-1$ priority in descending order.
+The new bits each use $r2^{q-1}$ terms and each old bit gains
+$r(2^{q-1}-8)$ terms. The largest count is at most
+$r(2^{q-1}+4r+2t)\le g$. Every higher group affects each core bit
+by overriding an opposite answer. The extra ignored sets form an optimal
+prefix containing the core. Sending a core row into this prefix costs
+at least $12r$ in length alone, exceeding the achieved distance
+$6r-t+2b\le7r$. Thus the distances remain unchanged.
+\end{proof}
